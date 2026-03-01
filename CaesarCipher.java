@@ -2,7 +2,6 @@ package com.mycompany.cryptography;
 
 public class CaesarCipher {
 
-    // Encrypt method
     public static String encrypt(String text, int shift) {
         StringBuilder result = new StringBuilder();
 
@@ -14,21 +13,26 @@ public class CaesarCipher {
                 char ch = (char) (((c - 'a' + shift) % 26) + 'a');
                 result.append(ch);
             } else {
-                result.append(c); // keep non-alphabetic characters unchanged
+                result.append(c);
             }
         }
 
         return result.toString();
     }
 
-    // Decrypt method
     public static String decrypt(String text, int shift) {
         return encrypt(text, 26 - (shift % 26));
     }
 
-    // Example usage
+    public static void bruteForce(String cipherText) {
+        for (int i = 0; i < 26; i++) {
+            String attempt = decrypt(cipherText, i);
+            System.out.println("Shift " + i + ": " + attempt);
+        }
+    }
+
     public static void main(String[] args) {
-        String message = "A";
+        String message = "Ahsanur!";
         int shift = 3;
 
         String encrypted = encrypt(message, shift);
@@ -37,5 +41,9 @@ public class CaesarCipher {
         System.out.println("Original:  " + message);
         System.out.println("Encrypted: " + encrypted);
         System.out.println("Decrypted: " + decrypted);
+
+        System.out.println("\nBrute Force Results:");
+
+        bruteForce(encrypted);
     }
 }
